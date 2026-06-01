@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Detail — Exclusive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/product-detail.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <p class="top-bar__text">Summer Sale For All Swim Suits And Free Express Delivery — OFF 50%! <a href="#">Shop Now</a></p>
+    <div class="top-bar__right">
+      <select class="top-bar__select" aria-label="Language"><option>English</option><option>Arabic</option></select>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container">
+      <nav class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="assets/brand/logo-colored.png" alt="Exclusive" />
+        </a>
+        <ul class="navbar__nav">
+          <li class="navbar__nav-item"><a href="index.html" class="navbar__nav-link">Home</a></li>
+          <li class="navbar__nav-item"><a href="#" class="navbar__nav-link">Contact</a></li>
+          <li class="navbar__nav-item"><a href="#" class="navbar__nav-link">About</a></li>
+          <li class="navbar__nav-item"><a href="#" class="navbar__nav-link">Sign Up</a></li>
+        </ul>
+        <div class="navbar__search">
+          <input type="text" class="navbar__search-input" placeholder="What are you looking for?" id="searchInput" autocomplete="off" />
+          <button class="navbar__search-btn" aria-label="Search" onclick="handleSearch()">&#128269;</button>
+        </div>
+        <div class="navbar__icons">
+          <a href="#" class="navbar__icon-btn" aria-label="Wishlist">&#9825;</a>
+          <a href="#" class="navbar__icon-btn" aria-label="Cart">&#128722;<span class="navbar__badge">2</span></a>
+          <a href="#" class="navbar__icon-btn" aria-label="Account">&#128100;</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb__sep">&#8250;</span>
+        <a href="products.html">Products</a>
+        <span class="breadcrumb__sep">&#8250;</span>
+        <span class="breadcrumb__current">Havit HV-G92 Gamepad</span>
+      </nav>
+
+      <!-- ---- PRODUCT DETAIL LAYOUT ---- -->
+      <div class="product-detail">
+        <div class="product-detail__layout">
+
+          <!-- LEFT: Image Gallery -->
+          <div class="gallery">
+            <div class="gallery__thumbs" id="galleryThumbs">
+              <div class="gallery__thumb gallery__thumb--active" onclick="changeImage('assets/images/tech/image 23.png', this)">
+                <img src="assets/images/tech/image 23.png" alt="View 1" />
+              </div>
+              <div class="gallery__thumb" onclick="changeImage('assets/images/tech/image 34.png', this)">
+                <img src="assets/images/tech/image 34.png" alt="View 2" />
+              </div>
+              <div class="gallery__thumb" onclick="changeImage('assets/images/tech/8.png', this)">
+                <img src="assets/images/tech/8.png" alt="View 3" />
+              </div>
+              <div class="gallery__thumb" onclick="changeImage('assets/images/tech/image 29.png', this)">
+                <img src="assets/images/tech/image 29.png" alt="View 4" />
+              </div>
+            </div>
+
+            <div class="gallery__main">
+              <img src="assets/images/tech/image 23.png" alt="Havit HV-G92 Gamepad" id="mainImage" />
+            </div>
+          </div>
+
+          <!-- RIGHT: Product Info -->
+          <div class="product-info">
+
+            <h1 class="product-info__title">Havit HV-G92 Gamepad</h1>
+
+            <div class="product-info__meta">
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+              <span>150 Reviews</span>
+              <span style="color: #00B517; font-weight:500;">&#9679; In Stock</span>
+            </div>
+
+            <hr class="product-info__divider" />
+
+            <div class="product-info__price-row">
+              <span class="product-info__price">Rs.192.00</span>
+              <span class="product-info__price-old">Rs.240.00</span>
+              <span class="badge badge--sale">-20%</span>
+            </div>
+
+            <p class="product-info__desc">
+              PlayStation 5 Controller Skin High quality vinyl with air channel adhesive for easy bubble free install &amp; mess free removal. Pressure sensitive pads and trigger buttons for ultimate gaming experience.
+            </p>
+
+            <!-- Colours -->
+            <div>
+              <p class="product-info__colours-title">Colours:</p>
+              <div class="product-info__colours">
+                <div class="colour-dot colour-dot--active" style="background:#DB4444;" title="Red" onclick="selectColour(this)"></div>
+                <div class="colour-dot" style="background:#000000;" title="Black" onclick="selectColour(this)"></div>
+                <div class="colour-dot" style="background:#4169E1;" title="Blue" onclick="selectColour(this)"></div>
+                <div class="colour-dot" style="background:#FFFFFF;border:2px solid #ccc;" title="White" onclick="selectColour(this)"></div>
+              </div>
+            </div>
+
+            <!-- Sizes -->
+            <div>
+              <p class="product-info__sizes-title">Size:</p>
+              <div class="product-info__sizes" id="sizeButtons">
+                <button class="size-btn" onclick="selectSize(this)">XS</button>
+                <button class="size-btn size-btn--active" onclick="selectSize(this)">S</button>
+                <button class="size-btn" onclick="selectSize(this)">M</button>
+                <button class="size-btn" onclick="selectSize(this)">L</button>
+                <button class="size-btn" onclick="selectSize(this)">XL</button>
+              </div>
+            </div>
+
+            <!-- Add to cart -->
+            <div class="product-info__cart-row">
+              <div class="qty-control">
+                <button class="qty-control__btn" onclick="changeQty(-1)">&#8722;</button>
+                <input type="number" class="qty-control__input" value="1" min="1" max="99" id="qtyInput" readonly />
+                <button class="qty-control__btn" onclick="changeQty(1)">+</button>
+              </div>
+              <button class="btn btn-primary" onclick="addToCart()">Add To Cart</button>
+              <button class="product-info__wishlist-btn" onclick="toggleWishlist(this)" title="Add to Wishlist">&#9825;</button>
+            </div>
+
+            <!-- Delivery info -->
+            <div class="product-info__delivery">
+              <div class="delivery-card">
+                <span class="delivery-card__icon">&#128666;</span>
+                <div>
+                  <p class="delivery-card__title">Free Delivery</p>
+                  <p class="delivery-card__desc">Enter your postal code for Delivery Availability.</p>
+                  <a href="#" class="delivery-card__link">Check availability</a>
+                </div>
+              </div>
+              <div class="delivery-card">
+                <span class="delivery-card__icon">&#128260;</span>
+                <div>
+                  <p class="delivery-card__title">Return Delivery</p>
+                  <p class="delivery-card__desc">Free 30 Days Delivery Returns.</p>
+                  <a href="#" class="delivery-card__link">Details</a>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- end product-info -->
+        </div>
+      </div>
+
+      <!-- ---- REVIEWS SECTION ---- -->
+      <section class="reviews">
+        <div class="reviews__header">
+          <div>
+            <div class="section-header__label"><span>Reviews</span></div>
+            <h2 class="section-header__title">Customer Reviews</h2>
+          </div>
+          <button class="btn btn-primary">Write a Review</button>
+        </div>
+
+        <div class="reviews__summary">
+          <div class="reviews__avg">
+            <div class="reviews__avg-num">4.5</div>
+            <div class="reviews__avg-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <div class="reviews__avg-count">150 Reviews</div>
+          </div>
+          <div class="reviews__bars">
+            <div class="reviews__bar-row"><span>5 &#9733;</span><div class="reviews__bar-track"><div class="reviews__bar-fill" style="width:65%"></div></div><span>65%</span></div>
+            <div class="reviews__bar-row"><span>4 &#9733;</span><div class="reviews__bar-track"><div class="reviews__bar-fill" style="width:20%"></div></div><span>20%</span></div>
+            <div class="reviews__bar-row"><span>3 &#9733;</span><div class="reviews__bar-track"><div class="reviews__bar-fill" style="width:10%"></div></div><span>10%</span></div>
+            <div class="reviews__bar-row"><span>2 &#9733;</span><div class="reviews__bar-track"><div class="reviews__bar-fill" style="width:3%"></div></div><span>3%</span></div>
+            <div class="reviews__bar-row"><span>1 &#9733;</span><div class="reviews__bar-track"><div class="reviews__bar-fill" style="width:2%"></div></div><span>2%</span></div>
+          </div>
+        </div>
+
+        <!-- Review cards -->
+        <div class="review-card">
+          <div class="review-card__header">
+            <div class="review-card__avatar">S</div>
+            <div>
+              <p class="review-card__name">Sarah Ahmed</p>
+              <p class="review-card__date">May 12, 2025</p>
+            </div>
+            <span class="review-card__verified">&#10003; Verified Purchase</span>
+          </div>
+          <div class="stars" style="margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-card__text">Absolutely love this gamepad! The build quality is excellent and the response time is really fast. Great for both casual and competitive gaming. Highly recommend!</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card__header">
+            <div class="review-card__avatar" style="background:#4169E1;">M</div>
+            <div>
+              <p class="review-card__name">Michael Chen</p>
+              <p class="review-card__date">April 28, 2025</p>
+            </div>
+            <span class="review-card__verified">&#10003; Verified Purchase</span>
+          </div>
+          <div class="stars" style="margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <p class="review-card__text">Good product overall. The ergonomics are great and it fits perfectly in my hands. Only downside is the cable could be a bit longer. Still worth the price though.</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card__header">
+            <div class="review-card__avatar" style="background:#228B22;">A</div>
+            <div>
+              <p class="review-card__name">Ali Hassan</p>
+              <p class="review-card__date">March 15, 2025</p>
+            </div>
+            <span class="review-card__verified">&#10003; Verified Purchase</span>
+          </div>
+          <div class="stars" style="margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-card__text">Perfect gaming controller. I use it every day for hours and it still feels brand new. The buttons are super responsive and grip is comfortable even for long sessions.</p>
+        </div>
+
+      </section>
+
+      <!-- ---- RELATED PRODUCTS ---- -->
+      <section class="related section">
+        <div class="section-header">
+          <div class="section-header__label"><span>Related Item</span></div>
+          <h2 class="section-header__title">Related Products</h2>
+        </div>
+        <div class="related__grid">
+
+          <div class="product-card" onclick="">
+            <div class="product-card__img-wrap">
+              <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+              <img src="assets/images/tech/image 85.png" alt="Related" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">ASUS FHD Gaming Monitor</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.450</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="rating-count">(75)</span></div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img-wrap">
+              <div class="product-card__badges"><span class="badge badge--sale">-35%</span></div>
+              <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+              <img src="assets/images/tech/image 33.png" alt="Related" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">GP11 USB Gamepad</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.45</span><span class="product-card__price--old">Rs.65</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><span class="rating-count">(42)</span></div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img-wrap">
+              <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+              <img src="assets/images/tech/image 32.png" alt="Related" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">RGB Mechanical Keyboard</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.75</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="rating-count">(88)</span></div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card__img-wrap">
+              <div class="product-card__badges"><span class="badge badge--new">New</span></div>
+              <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+              <img src="assets/images/tech/image 86.png" alt="Related" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">Wireless Gaming Mouse</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.85</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><span class="rating-count">(60)</span></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <img src="assets/brand/logo-colored.png" alt="Exclusive" class="footer__brand-logo" />
+          <p class="footer__about">Subscribe to get updates, news, and promotions directly to your inbox.</p>
+          <div class="footer__app-buttons">
+            <p class="footer__app-label">Download the app</p>
+            <a href="#" class="footer__app-btn"><img src="assets/misc/market-button.png" alt="App Store" /></a>
+            <a href="#" class="footer__app-btn"><img src="assets/misc/Group.png" alt="Google Play" /></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Support</h4>
+          <ul class="footer__links">
+            <li><a href="#">Mirpur AJK.</a></li>
+            <li><a href="mailto:usamabutt.tech@gmail.com">usamabutt.tech@gmail.com</a></li>
+            <li><a href="tel:+920000000000">+920000000000</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Account</h4>
+          <ul class="footer__links">
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Login / Register</a></li>
+            <li><a href="#">Cart</a></li>
+            <li><a href="#">Wishlist</a></li>
+            <li><a href="products.html">Shop</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Quick Link</h4>
+          <ul class="footer__links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms Of Use</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; Copyright Usama Butt 2026. All rights reserved</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Facebook">&#128420;</a>
+          <a href="#" aria-label="Twitter">&#128038;</a>
+          <a href="#" aria-label="Instagram">&#128247;</a>
+          <a href="#" aria-label="LinkedIn">&#128101;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

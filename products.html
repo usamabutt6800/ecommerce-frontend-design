@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Exclusive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/product-list.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <p class="top-bar__text">Summer Sale For All Swim Suits And Free Express Delivery — OFF 50%! <a href="#">Shop Now</a></p>
+    <div class="top-bar__right">
+      <select class="top-bar__select" aria-label="Language"><option>English</option><option>Arabic</option></select>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container">
+      <nav class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          <img src="assets/brand/logo-colored.png" alt="Exclusive" />
+        </a>
+        <ul class="navbar__nav">
+          <li class="navbar__nav-item"><a href="index.html" class="navbar__nav-link">Home</a></li>
+          <li class="navbar__nav-item"><a href="#" class="navbar__nav-link">Contact</a></li>
+          <li class="navbar__nav-item"><a href="#" class="navbar__nav-link">About</a></li>
+          <li class="navbar__nav-item"><a href="#" class="navbar__nav-link">Sign Up</a></li>
+        </ul>
+        <div class="navbar__search">
+          <input type="text" class="navbar__search-input" placeholder="What are you looking for?" id="searchInput" autocomplete="off" />
+          <button class="navbar__search-btn" aria-label="Search" onclick="handleSearch()">&#128269;</button>
+        </div>
+        <div class="navbar__icons">
+          <a href="#" class="navbar__icon-btn" aria-label="Wishlist">&#9825;</a>
+          <a href="#" class="navbar__icon-btn" aria-label="Cart">&#128722;<span class="navbar__badge">2</span></a>
+          <a href="#" class="navbar__icon-btn" aria-label="Account">&#128100;</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb__sep">&#8250;</span>
+        <span class="breadcrumb__current">All Products</span>
+      </nav>
+
+      <!-- Page heading -->
+      <div class="section-header">
+        <div class="section-header__label"><span>Products</span></div>
+        <h1 class="section-header__title">All Products</h1>
+      </div>
+
+      <div class="shop-page">
+        <div class="shop-page__layout">
+
+          <!-- ---- SIDEBAR FILTERS ---- -->
+          <aside class="filters">
+
+            <div class="filters__section">
+              <h3 class="filters__title">Categories</h3>
+              <ul class="filters__list">
+                <li class="filters__item"><input type="checkbox" id="cat-all" checked /><label for="cat-all">All</label></li>
+                <li class="filters__item"><input type="checkbox" id="cat-phone" /><label for="cat-phone">Phones</label></li>
+                <li class="filters__item"><input type="checkbox" id="cat-laptop" /><label for="cat-laptop">Laptops</label></li>
+                <li class="filters__item"><input type="checkbox" id="cat-watch" /><label for="cat-watch">Smartwatches</label></li>
+                <li class="filters__item"><input type="checkbox" id="cat-cloth" /><label for="cat-cloth">Clothing</label></li>
+                <li class="filters__item"><input type="checkbox" id="cat-home" /><label for="cat-home">Home &amp; Interior</label></li>
+              </ul>
+            </div>
+
+            <div class="filters__section">
+              <h3 class="filters__title">Price Range</h3>
+              <div class="filters__price-range">
+                <input type="range" min="0" max="2000" value="1000" id="priceRange" oninput="updatePrice(this.value)" />
+                <div class="filters__price-labels">
+                  <span>Rs.0</span>
+                  <span id="priceLabel">Rs.1000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="filters__section">
+              <h3 class="filters__title">Colours</h3>
+              <div class="filter-colours-row">
+                <div class="filter-colour filter-colour--active" style="background:#DB4444;" title="Red"></div>
+                <div class="filter-colour" style="background:#000000;" title="Black"></div>
+                <div class="filter-colour" style="background:#FFFFFF;border-color:#ccc;" title="White"></div>
+                <div class="filter-colour" style="background:#4169E1;" title="Blue"></div>
+                <div class="filter-colour" style="background:#228B22;" title="Green"></div>
+                <div class="filter-colour" style="background:#FFD700;" title="Yellow"></div>
+                <div class="filter-colour" style="background:#FF69B4;" title="Pink"></div>
+                <div class="filter-colour" style="background:#A52A2A;" title="Brown"></div>
+              </div>
+            </div>
+
+            <div class="filters__section">
+              <h3 class="filters__title">Rating</h3>
+              <ul class="filters__list">
+                <li class="filters__item"><input type="radio" name="rating" id="r5" /><label for="r5"><span style="color:var(--star-yellow)">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &amp; up</label></li>
+                <li class="filters__item"><input type="radio" name="rating" id="r4" checked /><label for="r4"><span style="color:var(--star-yellow)">&#9733;&#9733;&#9733;&#9733;</span>&#9734; &amp; up</label></li>
+                <li class="filters__item"><input type="radio" name="rating" id="r3" /><label for="r3"><span style="color:var(--star-yellow)">&#9733;&#9733;&#9733;</span>&#9734;&#9734; &amp; up</label></li>
+              </ul>
+            </div>
+
+            <div class="filters__section" style="border:none;">
+              <button class="btn btn-primary" style="width:100%;" onclick="applyFilters()">Apply Filters</button>
+              <button class="btn btn-outline" style="width:100%;margin-top:10px;" onclick="clearFilters()">Clear All</button>
+            </div>
+
+          </aside>
+
+          <!-- ---- PRODUCT GRID ---- -->
+          <div class="shop-main">
+
+            <div class="shop-main__topbar">
+              <p class="shop-main__count">Showing <strong>1–12</strong> of <strong>36</strong> results</p>
+              <div class="shop-main__sort">
+                <label for="sortSelect">Sort by:</label>
+                <select id="sortSelect">
+                  <option>Default</option>
+                  <option>Price: Low to High</option>
+                  <option>Price: High to Low</option>
+                  <option>Newest First</option>
+                  <option>Best Rating</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="shop-main__grid">
+
+              <!-- 12 product cards -->
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__badges"><span class="badge badge--sale">-40%</span></div>
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/tech/image 23.png" alt="Smartphone" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Xiaomi Mi 9 Smartphone</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.299</span><span class="product-card__price--old">Rs.499</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="rating-count">(120)</span></div>
+                </div>
+              </div>
+
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/tech/image 34.png" alt="Laptop" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Huawei MateBook Pro</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.1200</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><span class="rating-count">(85)</span></div>
+                </div>
+              </div>
+
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__badges"><span class="badge badge--new">New</span></div>
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/tech/8.png" alt="Smartwatch" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Amazfit GTS 2 Watch</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.180</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="rating-count">(200)</span></div>
+                </div>
+              </div>
+
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/cloth/2 1.png" alt="Jacket" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Men's Winter Jacket</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.85</span><span class="product-card__price--old">Rs.120</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><span class="rating-count">(47)</span></div>
+                </div>
+              </div>
+
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/interior/1.png" alt="Chair" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Accent Armchair</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.350</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="rating-count">(33)</span></div>
+                </div>
+              </div>
+
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__badges"><span class="badge badge--sale">-20%</span></div>
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/tech/image 29.png" alt="Phone" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Premium Smartphone X</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.640</span><span class="product-card__price--old">Rs.800</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><span class="rating-count">(60)</span></div>
+                </div>
+              </div>
+
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/interior/9.png" alt="Juicer" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Cold Press Juicer</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.220</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="rating-count">(78)</span></div>
+                </div>
+              </div>
+
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/cloth/Bitmap.png" alt="Jacket" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Classic Leather Jacket</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.199</span><span class="product-card__price--old">Rs.250</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="rating-count">(91)</span></div>
+                </div>
+              </div>
+
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__badges"><span class="badge badge--new">New</span></div>
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/tech/image 86.png" alt="Device" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Wireless Earbuds Pro</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.99</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><span class="rating-count">(143)</span></div>
+                </div>
+              </div>
+
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/interior/3.png" alt="Interior" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Modern Side Table</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.145</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9734;&#9734;</div><span class="rating-count">(22)</span></div>
+                </div>
+              </div>
+
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__badges"><span class="badge badge--sale">-30%</span></div>
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/cloth/image 26.png" alt="Cloth" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Casual Shirt Collection</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.49</span><span class="product-card__price--old">Rs.70</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="rating-count">(56)</span></div>
+                </div>
+              </div>
+
+              <div class="product-card" onclick="location.href='product-detail.html'">
+                <div class="product-card__img-wrap">
+                  <div class="product-card__actions"><button class="product-card__action-btn">&#9825;</button><button class="product-card__action-btn">&#128065;</button></div>
+                  <img src="assets/images/tech/image 32.png" alt="Tech" />
+                  <div class="product-card__add-cart">Add To Cart</div>
+                </div>
+                <div class="product-card__info">
+                  <p class="product-card__name">Gaming Keyboard RGB</p>
+                  <div class="product-card__prices"><span class="product-card__price">Rs.75</span></div>
+                  <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><span class="rating-count">(38)</span></div>
+                </div>
+              </div>
+
+            </div><!-- end grid -->
+
+            <!-- PAGINATION -->
+            <div class="pagination">
+              <button class="pagination__btn" aria-label="Previous">&#8592;</button>
+              <button class="pagination__btn pagination__btn--active">1</button>
+              <button class="pagination__btn">2</button>
+              <button class="pagination__btn">3</button>
+              <button class="pagination__btn">4</button>
+              <button class="pagination__btn">5</button>
+              <button class="pagination__btn" aria-label="Next">&#8594;</button>
+            </div>
+
+          </div><!-- end shop-main -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <img src="assets/brand/logo-colored.png" alt="Exclusive" class="footer__brand-logo" />
+          <p class="footer__about">Subscribe to get updates, news, and promotions directly to your inbox.</p>
+          <div class="footer__app-buttons">
+            <p class="footer__app-label">Download the app</p>
+            <a href="#" class="footer__app-btn"><img src="assets/misc/market-button.png" alt="App Store" /></a>
+            <a href="#" class="footer__app-btn"><img src="assets/misc/Group.png" alt="Google Play" /></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Support</h4>
+          <ul class="footer__links">
+            <li><a href="#">Mirpur AJK.</a></li>
+            <li><a href="mailto:usamabutt.tech@gmail.com">usamabutt.tech@gmail.com</a></li>
+            <li><a href="tel:+920000000000">+920000000000</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Account</h4>
+          <ul class="footer__links">
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Login / Register</a></li>
+            <li><a href="#">Cart</a></li>
+            <li><a href="#">Wishlist</a></li>
+            <li><a href="products.html">Shop</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Quick Link</h4>
+          <ul class="footer__links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms Of Use</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; Copyright Usama Butt 2026. All rights reserved</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Facebook">&#128420;</a>
+          <a href="#" aria-label="Twitter">&#128038;</a>
+          <a href="#" aria-label="Instagram">&#128247;</a>
+          <a href="#" aria-label="LinkedIn">&#128101;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

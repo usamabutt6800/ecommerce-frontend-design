@@ -1,0 +1,247 @@
+/* ============================================================
+   HEADER STYLES — header.css
+   Contains: top bar, navbar, search, nav links, mobile toggle
+   ============================================================ */
+
+/* ---------- 1. TOP ANNOUNCEMENT BAR ---------- */
+/* The thin black bar at the very top of the page */
+.top-bar {
+  background-color: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 12px 24px;
+  font-size: 14px;
+  position: relative;
+}
+
+.top-bar__text a {
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: underline;
+  margin-left: 6px;
+}
+
+.top-bar__text a:hover { color: var(--primary); }
+
+/* Language / currency selector on the right */
+.top-bar__right {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.top-bar__select {
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 14px;
+  cursor: pointer;
+  appearance: none;        /* remove default browser arrow */
+  padding-right: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='white'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+}
+
+/* ---------- 2. MAIN NAVBAR ---------- */
+.navbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;   /* sticks to top when you scroll */
+  top: 0;
+  z-index: 1000;      /* always on top of other content */
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  gap: 32px;
+}
+
+/* ---------- 3. LOGO ---------- */
+.navbar__logo {
+  flex-shrink: 0; /* logo never shrinks */
+  display: flex;
+  align-items: center;
+}
+
+.navbar__logo img {
+  height: 28px;
+  width: auto;
+}
+
+/* ---------- 4. NAVIGATION LINKS ---------- */
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar__nav-item {
+  position: relative; /* needed for dropdown positioning */
+}
+
+.navbar__nav-link {
+  display: block;
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-main);
+  border-radius: var(--radius);
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+.navbar__nav-link:hover { color: var(--primary); }
+
+/* Active / current page link — has underline */
+.navbar__nav-link--active {
+  border-bottom: 2px solid var(--text-main);
+  padding-bottom: 6px;
+}
+
+/* ---------- 5. DROPDOWN MENU ---------- */
+.navbar__dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 8px 0;
+  min-width: 200px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  opacity: 0;
+  visibility: hidden;        /* hidden by default */
+  transform: translateY(8px);
+  transition: all var(--transition);
+  z-index: 999;
+}
+
+/* Show dropdown when hovering the parent nav item */
+.navbar__nav-item:hover .navbar__dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.navbar__dropdown a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: var(--text-main);
+  transition: background var(--transition), color var(--transition);
+}
+
+.navbar__dropdown a:hover {
+  background: var(--surface);
+  color: var(--primary);
+}
+
+/* ---------- 6. SEARCH BAR ---------- */
+.navbar__search {
+  flex: 1;             /* takes up remaining space */
+  max-width: 420px;
+  position: relative;
+}
+
+.navbar__search-input {
+  width: 100%;
+  padding: 10px 48px 10px 20px;
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.navbar__search-input::placeholder { color: var(--text-muted); }
+
+.navbar__search-input:focus {
+  border-color: var(--primary);
+  background: var(--white);
+}
+
+/* Search icon button inside the input */
+.navbar__search-btn {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--text-main);
+  transition: color var(--transition);
+}
+
+.navbar__search-btn:hover { color: var(--primary); }
+
+/* ---------- 7. ICON BUTTONS (wishlist, cart, user) ---------- */
+.navbar__icons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.navbar__icon-btn {
+  position: relative;  /* for the notification badge */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 24px;
+  color: var(--text-main);
+  transition: color var(--transition), background var(--transition);
+}
+
+.navbar__icon-btn:hover {
+  color: var(--primary);
+  background: var(--surface);
+}
+
+/* Red count badge on cart icon */
+.navbar__badge {
+  position: absolute;
+  top: 0; right: 0;
+  width: 18px;
+  height: 18px;
+  background: var(--primary);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 8. HAMBURGER TOGGLE (mobile — hidden on desktop) ---------- */
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.navbar__toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-main);
+  border-radius: 2px;
+  transition: all var(--transition);
+}

@@ -1,0 +1,282 @@
+/* ============================================================
+   GLOBAL STYLES — style.css
+   Contains: CSS variables, reset, typography, shared utilities
+   ============================================================ */
+
+/* ---------- 1. GOOGLE FONT IMPORT ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ---------- 2. CSS VARIABLES (design tokens) ---------- */
+:root {
+  --primary:       #DB4444;
+  --primary-dark:  #b83232;
+  --black:         #000000;
+  --white:         #FFFFFF;
+  --surface:       #F5F5F5;
+  --surface-2:     #FAFAFA;
+  --text-main:     #000000;
+  --text-muted:    #7D8184;
+  --border:        #E0E0E0;
+  --sale-green:    #00FF66;
+  --star-yellow:   #FFAD33;
+  --font:          'Poppins', sans-serif;
+  --max-width:     1170px;
+  --transition:    0.2s ease;
+  --radius:        4px;
+  --radius-lg:     8px;
+}
+
+/* ---------- 3. CSS RESET ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--text-main);
+  background-color: var(--white);
+  line-height: 1.6;
+}
+
+ul, ol { list-style: none; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: var(--font); }
+
+/* ---------- 4. LAYOUT UTILITIES ---------- */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section { padding: 60px 0; }
+
+/* ---------- 5. BUTTONS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 32px;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--white);
+  border: 2px solid var(--primary);
+}
+.btn-primary:hover { background-color: var(--primary-dark); border-color: var(--primary-dark); }
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 2px solid var(--border);
+}
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+.btn-white {
+  background-color: var(--white);
+  color: var(--primary);
+  border: 2px solid var(--white);
+}
+.btn-white:hover { background-color: var(--primary); color: var(--white); }
+
+/* ---------- 6. SECTION HEADER (red bar + label + title) ---------- */
+.section-header { margin-bottom: 40px; }
+
+.section-header__label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-header__label::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 40px;
+  background-color: var(--primary);
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.section-header__label span {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.section-header__title {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* ---------- 7. PRODUCT CARD ---------- */
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+
+.product-card__img-wrap {
+  position: relative;
+  background: var(--surface);
+  padding: 20px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__img-wrap img {
+  max-height: 180px;
+  object-fit: contain;
+  transition: transform var(--transition);
+}
+
+.product-card:hover .product-card__img-wrap img { transform: scale(1.05); }
+
+.product-card__badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge--sale { background: var(--primary); color: var(--white); }
+.badge--new  { background: var(--sale-green); color: var(--black); }
+
+.product-card__actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.product-card:hover .product-card__actions { opacity: 1; }
+
+.product-card__action-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  transition: background var(--transition), color var(--transition);
+}
+
+.product-card__action-btn:hover { background: var(--primary); color: var(--white); }
+
+.product-card__add-cart {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  transform: translateY(100%);
+  transition: transform var(--transition);
+}
+
+.product-card:hover .product-card__add-cart { transform: translateY(0); }
+
+.product-card__info { padding: 12px 4px; }
+
+.product-card__name {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-card__prices {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.product-card__price { font-size: 16px; font-weight: 700; color: var(--primary); }
+.product-card__price--old { font-size: 14px; color: var(--text-muted); text-decoration: line-through; font-weight: 400; }
+
+.product-card__rating { display: flex; align-items: center; gap: 8px; }
+.stars { display: flex; gap: 2px; color: var(--star-yellow); font-size: 14px; }
+.rating-count { font-size: 14px; color: var(--text-muted); }
+
+/* ---------- 8. COUNTDOWN TIMER ---------- */
+.countdown { display: flex; align-items: center; gap: 8px; }
+.countdown__block { display: flex; flex-direction: column; align-items: center; }
+.countdown__label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+.countdown__value { font-size: 32px; font-weight: 700; line-height: 1; }
+.countdown__sep { font-size: 32px; font-weight: 700; color: var(--primary); line-height: 1; align-self: flex-end; padding-bottom: 4px; }
+
+/* ---------- 9. BREADCRUMB ---------- */
+.breadcrumb { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text-muted); padding: 20px 0; }
+.breadcrumb a:hover { color: var(--text-main); }
+.breadcrumb__sep { font-size: 12px; }
+.breadcrumb__current { color: var(--text-main); }
+
+/* ---------- 10. PAGINATION ---------- */
+.pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 40px; }
+
+.pagination__btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--surface);
+  color: var(--text-main);
+  transition: all var(--transition);
+  border: none;
+  cursor: pointer;
+}
+
+.pagination__btn:hover,
+.pagination__btn--active { background: var(--primary); color: var(--white); }

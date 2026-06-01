@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exclusive — eCommerce</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS files — order matters: global first, then component, then page -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <!-- ======================================================
+       TOP ANNOUNCEMENT BAR
+  ====================================================== -->
+  <div class="top-bar">
+    <p class="top-bar__text">
+      Summer Sale For All Swim Suits And Free Express Delivery — OFF 50%!
+      <a href="products.html">Shop Now</a>
+    </p>
+    <div class="top-bar__right">
+      <select class="top-bar__select" aria-label="Language">
+        <option>English</option>
+        <option>Arabic</option>
+        <option>French</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       NAVBAR
+  ====================================================== -->
+  <header class="navbar">
+    <div class="container">
+      <nav class="navbar__inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="navbar__logo">
+          <img src="assets/brand/logo-colored.png" alt="Exclusive" />
+        </a>
+
+        <!-- Navigation links -->
+        <ul class="navbar__nav">
+          <li class="navbar__nav-item">
+            <a href="index.html" class="navbar__nav-link navbar__nav-link--active">Home</a>
+          </li>
+          <li class="navbar__nav-item">
+            <a href="#" class="navbar__nav-link">Contact</a>
+          </li>
+          <li class="navbar__nav-item">
+            <a href="#" class="navbar__nav-link">About</a>
+          </li>
+          <li class="navbar__nav-item">
+            <a href="#" class="navbar__nav-link">Sign Up</a>
+          </li>
+        </ul>
+
+        <!-- Search bar -->
+        <div class="navbar__search">
+          <input
+            type="text"
+            class="navbar__search-input"
+            placeholder="What are you looking for?"
+            id="searchInput"
+            autocomplete="off"
+          />
+          <button class="navbar__search-btn" aria-label="Search" onclick="handleSearch()">
+            &#128269;
+          </button>
+        </div>
+
+        <!-- Icon buttons: wishlist, cart, user -->
+        <div class="navbar__icons">
+          <a href="#" class="navbar__icon-btn" aria-label="Wishlist">
+            &#9825;
+          </a>
+          <a href="#" class="navbar__icon-btn" aria-label="Cart">
+            &#128722;
+            <span class="navbar__badge">2</span>
+          </a>
+          <a href="#" class="navbar__icon-btn" aria-label="Account">
+            &#128100;
+          </a>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================
+       MAIN CONTENT
+  ====================================================== -->
+  <main>
+
+    <!-- ---- HERO SECTION ---- -->
+    <section class="hero">
+      <div class="container" style="display:grid;grid-template-columns:220px 1fr;gap:0;padding:0;">
+
+        <!-- Sidebar categories -->
+        <aside class="hero__sidebar">
+          <div class="hero__sidebar-item">Woman's Fashion <span>&#8250;</span></div>
+          <div class="hero__sidebar-item">Men's Fashion <span>&#8250;</span></div>
+          <div class="hero__sidebar-item">Electronics <span>&#8250;</span></div>
+          <div class="hero__sidebar-item">Home &amp; Lifestyle <span>&#8250;</span></div>
+          <div class="hero__sidebar-item">Medicine</div>
+          <div class="hero__sidebar-item">Sports &amp; Outdoor</div>
+          <div class="hero__sidebar-item">Baby's &amp; Toys</div>
+          <div class="hero__sidebar-item">Groceries &amp; Pets</div>
+          <div class="hero__sidebar-item">Health &amp; Beauty</div>
+        </aside>
+
+        <!-- Hero banner with slider -->
+        <div class="hero__banner">
+          <div class="hero__banner-slides" id="heroSlides">
+
+            <!-- Slide 1 -->
+            <div class="hero__slide">
+              <img src="assets/images/backgrounds/Banner-board-800x420 2.png" alt="iPhone 14 Series" class="hero__slide-img" />
+              <div class="hero__slide-content">
+                <div class="hero__slide-eyebrow">
+                  <span>iPhone 14 Series</span>
+                </div>
+                <h1 class="hero__slide-title">Up to 10% off Voucher</h1>
+                <a href="products.html" class="hero__slide-link">Shop Now &#8594;</a>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero__slide">
+              <img src="assets/images/backgrounds/image 98.png" alt="Tech Accessories" class="hero__slide-img" style="object-position:right center;" />
+              <div class="hero__slide-content">
+                <div class="hero__slide-eyebrow">
+                  <span>New Arrivals</span>
+                </div>
+                <h1 class="hero__slide-title">Best Tech Accessories</h1>
+                <a href="products.html" class="hero__slide-link">Explore Now &#8594;</a>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="hero__slide">
+              <img src="assets/images/backgrounds/Group 969.png" alt="Home Decor" class="hero__slide-img" />
+              <div class="hero__slide-content">
+                <div class="hero__slide-eyebrow">
+                  <span>Interior Collection</span>
+                </div>
+                <h1 class="hero__slide-title">Refresh Your Living Space</h1>
+                <a href="products.html" class="hero__slide-link">View Collection &#8594;</a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Dots -->
+          <div class="hero__dots" id="heroDots">
+            <div class="hero__dot hero__dot--active" onclick="goToSlide(0)"></div>
+            <div class="hero__dot" onclick="goToSlide(1)"></div>
+            <div class="hero__dot" onclick="goToSlide(2)"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ---- FLASH SALES ---- -->
+    <section class="flash-sales section">
+      <div class="container">
+
+        <div class="flash-sales__header">
+          <div class="flash-sales__header-left">
+            <div class="flash-sales__title-group">
+              <div class="section-header__label"><span>Today's</span></div>
+              <h2 class="section-header__title">Flash Sales</h2>
+            </div>
+            <!-- Countdown timer -->
+            <div class="countdown" id="countdown">
+              <div class="countdown__block">
+                <span class="countdown__label">Days</span>
+                <span class="countdown__value" id="days">03</span>
+              </div>
+              <span class="countdown__sep">:</span>
+              <div class="countdown__block">
+                <span class="countdown__label">Hours</span>
+                <span class="countdown__value" id="hours">23</span>
+              </div>
+              <span class="countdown__sep">:</span>
+              <div class="countdown__block">
+                <span class="countdown__label">Minutes</span>
+                <span class="countdown__value" id="minutes">19</span>
+              </div>
+              <span class="countdown__sep">:</span>
+              <div class="countdown__block">
+                <span class="countdown__label">Seconds</span>
+                <span class="countdown__value" id="seconds">56</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;">
+            <button class="btn btn-outline" style="padding:10px 14px;" aria-label="Previous">&#8592;</button>
+            <button class="btn btn-outline" style="padding:10px 14px;" aria-label="Next">&#8594;</button>
+          </div>
+        </div>
+
+        <!-- Product grid -->
+        <div class="flash-sales__grid">
+
+          <!-- Product Card 1 -->
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__badges">
+                <span class="badge badge--sale">-40%</span>
+              </div>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" title="Wishlist">&#9825;</button>
+                <button class="product-card__action-btn" title="Quick View">&#128065;</button>
+              </div>
+              <img src="assets/images/tech/image 23.png" alt="Smartphone" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">HAVIT HV-G92 Gamepad</p>
+              <div class="product-card__prices">
+                <span class="product-card__price">Rs.120</span>
+                <span class="product-card__price--old">Rs.160</span>
+              </div>
+              <div class="product-card__rating">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="rating-count">(88)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 2 -->
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__badges">
+                <span class="badge badge--sale">-35%</span>
+              </div>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" title="Wishlist">&#9825;</button>
+                <button class="product-card__action-btn" title="Quick View">&#128065;</button>
+              </div>
+              <img src="assets/images/tech/image 34.png" alt="Laptop" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">AK-900 Wired Keyboard</p>
+              <div class="product-card__prices">
+                <span class="product-card__price">Rs.960</span>
+                <span class="product-card__price--old">Rs.1160</span>
+              </div>
+              <div class="product-card__rating">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                <span class="rating-count">(75)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 3 -->
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__badges">
+                <span class="badge badge--sale">-30%</span>
+              </div>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" title="Wishlist">&#9825;</button>
+                <button class="product-card__action-btn" title="Quick View">&#128065;</button>
+              </div>
+              <img src="assets/images/tech/8.png" alt="Smartwatch" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">IPS LCD Gaming Monitor</p>
+              <div class="product-card__prices">
+                <span class="product-card__price">Rs.370</span>
+                <span class="product-card__price--old">Rs.400</span>
+              </div>
+              <div class="product-card__rating">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="rating-count">(99)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 4 -->
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__badges">
+                <span class="badge badge--sale">-25%</span>
+              </div>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn" title="Wishlist">&#9825;</button>
+                <button class="product-card__action-btn" title="Quick View">&#128065;</button>
+              </div>
+              <img src="assets/images/tech/image 29.png" alt="Phone" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">S-Series Comfort Chair</p>
+              <div class="product-card__prices">
+                <span class="product-card__price">Rs.375</span>
+                <span class="product-card__price--old">Rs.400</span>
+              </div>
+              <div class="product-card__rating">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                <span class="rating-count">(99)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="text-align:center;margin-top:48px;">
+          <a href="products.html" class="btn btn-primary">View All Products</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ---- CATEGORIES ---- -->
+    <section class="categories section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__label"><span>Categories</span></div>
+          <h2 class="section-header__title">Browse By Category</h2>
+        </div>
+        <div class="categories__grid">
+          <div class="categories__item">
+            <span class="categories__item-icon">&#128247;</span>
+            <span>Camera</span>
+          </div>
+          <div class="categories__item categories__item--active">
+            <span class="categories__item-icon">&#128187;</span>
+            <span>Computers</span>
+          </div>
+          <div class="categories__item">
+            <span class="categories__item-icon">&#129302;</span>
+            <span>SmartWatch</span>
+          </div>
+          <div class="categories__item">
+            <span class="categories__item-icon">&#128241;</span>
+            <span>Phones</span>
+          </div>
+          <div class="categories__item">
+            <span class="categories__item-icon">&#127911;</span>
+            <span>HeadPhones</span>
+          </div>
+          <div class="categories__item">
+            <span class="categories__item-icon">&#127918;</span>
+            <span>Gaming</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- BEST SELLING ---- -->
+    <section class="best-selling section">
+      <div class="container">
+        <div class="best-selling__header">
+          <div>
+            <div class="section-header__label"><span>This Month</span></div>
+            <h2 class="section-header__title">Best Selling Products</h2>
+          </div>
+          <a href="products.html" class="btn btn-primary">View All</a>
+        </div>
+        <div class="best-selling__grid">
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/interior/1.png" alt="Chair" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">The north coat</p>
+              <div class="product-card__prices">
+                <span class="product-card__price">Rs.260</span>
+                <span class="product-card__price--old">Rs.360</span>
+              </div>
+              <div class="product-card__rating">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="rating-count">(65)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/cloth/2 1.png" alt="Jacket" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">Gucci duffle bag</p>
+              <div class="product-card__prices">
+                <span class="product-card__price">Rs.960</span>
+                <span class="product-card__price--old">Rs.1160</span>
+              </div>
+              <div class="product-card__rating">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                <span class="rating-count">(65)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/interior/9.png" alt="Juicer" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">RGB liquid CPU Cooler</p>
+              <div class="product-card__prices">
+                <span class="product-card__price">Rs.160</span>
+                <span class="product-card__price--old">Rs.170</span>
+              </div>
+              <div class="product-card__rating">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="rating-count">(65)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__badges">
+                <span class="badge badge--new">New</span>
+              </div>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/tech/image 32.png" alt="Device" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">Small BookSelf</p>
+              <div class="product-card__prices">
+                <span class="product-card__price">Rs.360</span>
+              </div>
+              <div class="product-card__rating">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                <span class="rating-count">(65)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- PROMO BANNER ---- -->
+    <section class="section">
+      <div class="container">
+        <div class="promo-banner">
+          <img src="assets/images/backgrounds/Group 982.png" alt="Promo" class="promo-banner__img" />
+          <div class="promo-banner__content">
+            <div class="promo-banner__eyebrow">&#127381; Categories</div>
+            <h2 class="promo-banner__title">Enhance Your Music Experience</h2>
+            <!-- Countdown inside banner -->
+            <div class="countdown" style="margin-bottom:24px;">
+              <div class="countdown__block"><span class="countdown__label" style="color:rgba(255,255,255,0.6)">Hours</span><span class="countdown__value" style="background:#fff;color:#000;border-radius:4px;padding:4px 10px;" id="b-hours">05</span></div>
+              <span class="countdown__sep" style="color:#fff;">:</span>
+              <div class="countdown__block"><span class="countdown__label" style="color:rgba(255,255,255,0.6)">Days</span><span class="countdown__value" style="background:#fff;color:#000;border-radius:4px;padding:4px 10px;" id="b-days">10</span></div>
+              <span class="countdown__sep" style="color:#fff;">:</span>
+              <div class="countdown__block"><span class="countdown__label" style="color:rgba(255,255,255,0.6)">Minutes</span><span class="countdown__value" style="background:#fff;color:#000;border-radius:4px;padding:4px 10px;" id="b-mins">59</span></div>
+              <span class="countdown__sep" style="color:#fff;">:</span>
+              <div class="countdown__block"><span class="countdown__label" style="color:rgba(255,255,255,0.6)">Seconds</span><span class="countdown__value" style="background:#fff;color:#000;border-radius:4px;padding:4px 10px;" id="b-secs">35</span></div>
+            </div>
+            <a href="products.html" class="btn btn-white">Buy Now!</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- EXPLORE PRODUCTS ---- -->
+    <section class="explore section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__label"><span>Our Products</span></div>
+          <h2 class="section-header__title">Explore Our Products</h2>
+        </div>
+        <div class="explore__grid">
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/tech/image 85.png" alt="Product" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">Breed Dry Dog Food</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.100</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9734;&#9734;</div><span class="rating-count">(35)</span></div>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__badges"><span class="badge badge--new">New</span></div>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/interior/3.png" alt="Product" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">CANON EOS DSLR Camera</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.360</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><span class="rating-count">(95)</span></div>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/cloth/Bitmap.png" alt="Product" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">ASUS FHD Gaming Laptop</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.700</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="rating-count">(325)</span></div>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/interior/6.png" alt="Product" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">Curology Product Set</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.500</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><span class="rating-count">(145)</span></div>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/tech/6.png" alt="Product" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">Kids Electric Car</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.960</span><span class="product-card__price--old">Rs.1160</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="rating-count">(65)</span></div>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__badges"><span class="badge badge--sale">-15%</span></div>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/cloth/image 24.png" alt="Product" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">Jr. Zoom Soccer Cleats</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.1160</span><span class="product-card__price--old">Rs.1600</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><span class="rating-count">(35)</span></div>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/tech/image 33.png" alt="Product" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">GP11 Shooter USB Gamepad</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.660</span><span class="product-card__price--old">Rs.760</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><span class="rating-count">(55)</span></div>
+            </div>
+          </div>
+
+          <div class="product-card" onclick="location.href='product-detail.html'">
+            <div class="product-card__img-wrap">
+              <div class="product-card__badges"><span class="badge badge--new">New</span></div>
+              <div class="product-card__actions">
+                <button class="product-card__action-btn">&#9825;</button>
+                <button class="product-card__action-btn">&#128065;</button>
+              </div>
+              <img src="assets/images/interior/7.png" alt="Product" />
+              <div class="product-card__add-cart">Add To Cart</div>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__name">Quilted Satin Jacket</p>
+              <div class="product-card__prices"><span class="product-card__price">Rs.660</span></div>
+              <div class="product-card__rating"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div><span class="rating-count">(55)</span></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="explore__footer">
+          <a href="products.html" class="btn btn-primary">View All Products</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- NEW ARRIVAL ---- -->
+    <section class="new-arrival section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__label"><span>Featured</span></div>
+          <h2 class="section-header__title">New Arrival</h2>
+        </div>
+        <div class="new-arrival__grid">
+
+          <!-- Big main card -->
+          <div class="new-arrival__main">
+            <img src="assets/images/backgrounds/Banner-board-800x420 2.png" alt="PlayStation" class="new-arrival__main-img" />
+            <div class="new-arrival__main-content">
+              <h3 class="new-arrival__main-title">PlayStation 5</h3>
+              <p class="new-arrival__main-sub">Black and White version of the PS5 coming out on sale.</p>
+              <a href="product-detail.html" class="btn btn-white" style="padding:10px 24px;font-size:14px;">Shop Now</a>
+            </div>
+          </div>
+
+          <!-- Top-right card -->
+          <div class="new-arrival__sub">
+            <img src="assets/images/backgrounds/image 98.png" alt="Women's Collections" class="new-arrival__sub-img" />
+            <div class="new-arrival__sub-content">
+              <h3 class="new-arrival__sub-title">Women's Collections</h3>
+              <p class="new-arrival__sub-sub">Featured woman collections that give you another vibe.</p>
+              <a href="products.html" class="btn btn-white" style="padding:8px 20px;font-size:13px;">Shop Now</a>
+            </div>
+          </div>
+
+          <!-- Bottom-right card -->
+          <div class="new-arrival__sub">
+            <img src="assets/images/backgrounds/Group 969.png" alt="Speakers" class="new-arrival__sub-img" style="opacity:0.4;" />
+            <div class="new-arrival__sub-content">
+              <h3 class="new-arrival__sub-title">Speakers</h3>
+              <p class="new-arrival__sub-sub">Amazon wireless speakers</p>
+              <a href="products.html" class="btn btn-outline" style="padding:8px 20px;font-size:13px;">Shop Now</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- SERVICES ---- -->
+    <section class="services section">
+      <div class="container">
+        <div class="services__grid">
+          <div>
+            <div class="services__item-icon">&#128666;</div>
+            <h3 class="services__item-title">FREE AND FAST DELIVERY</h3>
+            <p class="services__item-desc">Free delivery for all orders over Rs.140</p>
+          </div>
+          <div>
+            <div class="services__item-icon">&#128222;</div>
+            <h3 class="services__item-title">24/7 CUSTOMER SERVICE</h3>
+            <p class="services__item-desc">Friendly 24/7 customer support</p>
+          </div>
+          <div>
+            <div class="services__item-icon">&#128274;</div>
+            <h3 class="services__item-title">MONEY BACK GUARANTEE</h3>
+            <p class="services__item-desc">We return money within 30 days</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+       FOOTER
+  ====================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- Column 1: Brand -->
+        <div>
+          <img src="assets/brand/logo-colored.png" alt="Exclusive" class="footer__brand-logo" />
+          <p class="footer__about">Subscribe to get updates, news, and promotions directly to your inbox.</p>
+          <div class="footer__app-buttons">
+            <p class="footer__app-label">Download the app</p>
+            <a href="#" class="footer__app-btn">
+              <img src="assets/misc/market-button.png" alt="App Store" />
+            </a>
+            <a href="#" class="footer__app-btn">
+              <img src="assets/misc/Group.png" alt="Google Play" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Support -->
+        <div>
+          <h4 class="footer__col-title">Support</h4>
+          <ul class="footer__links">
+            <li><a href="#">Mirpur AJK.</a></li>
+            <li><a href="mailto:usamabutt.tech@gmail.com">usamabutt.tech@gmail.com</a></li>
+            <li><a href="tel:+920000000000">+920000000000</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Account -->
+        <div>
+          <h4 class="footer__col-title">Account</h4>
+          <ul class="footer__links">
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Login / Register</a></li>
+            <li><a href="#">Cart</a></li>
+            <li><a href="#">Wishlist</a></li>
+            <li><a href="products.html">Shop</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Quick Link -->
+        <div>
+          <h4 class="footer__col-title">Quick Link</h4>
+          <ul class="footer__links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms Of Use</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; Copyright Usama Butt 2026. All rights reserved</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Facebook">&#128420;</a>
+          <a href="#" aria-label="Twitter">&#128038;</a>
+          <a href="#" aria-label="Instagram">&#128247;</a>
+          <a href="#" aria-label="LinkedIn">&#128101;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS files -->
+  <script src="js/main.js"></script>
+</body>
+</html>
